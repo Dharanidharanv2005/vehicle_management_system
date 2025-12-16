@@ -1,0 +1,309 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Vehicle Maintenance Tracker{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('{{ url_for("static", filename="images/vehicles/hero-bg.jpg") }}');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 100px 0;
+        margin-top: -1.5rem;
+    }
+    .feature-icon {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+    }
+    .step-number {
+        width: 40px;
+        height: 40px;
+        background-color: #007bff;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin: 0 auto 1rem;
+    }
+    .card-img-top {
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px 8px 0 0;
+    }
+    .card {
+        transition: transform 0.2s;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+    }
+    .vehicle-img {
+        height: 250px;
+        object-fit: cover;
+        border-radius: 8px 8px 0 0;
+    }
+    
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+    }
+    
+    .card-title {
+        color: #333;
+        font-weight: 600;
+    }
+    
+    .card-text {
+        color: #666;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 mb-4">Track Your Vehicle Maintenance</h1>
+        <p class="lead mb-4">Keep your vehicles running smoothly with our comprehensive maintenance tracking system.</p>
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">Go to Dashboard</a>
+        {% else %}
+            <a href="{{ url_for('signup') }}" class="btn btn-primary btn-lg me-2">Get Started</a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">Login</a>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Our Services</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='images/features/maintenance.jpg') }}" class="feature-icon" alt="Maintenance">
+                    <div class="card-body text-center">
+                        <h3 class="h5">Regular Maintenance</h3>
+                        <p class="card-text">Keep your vehicle in top condition with scheduled maintenance tracking.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='images/vehicles/pic2.jpg') }}" class="feature-icon" alt="Diagnostics">
+                    <div class="card-body text-center">
+                        <h3 class="h5">Vehicle Diagnostics</h3>
+                        <p class="card-text">Track and monitor your vehicle's health and performance.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='images/vehicles/pic5.jpg') }}" class="feature-icon" alt="Repairs">
+                    <div class="card-body text-center">
+                        <h3 class="h5">Repair History</h3>
+                        <p class="card-text">Complete history of all repairs and services.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">How It Works</h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="text-center">
+                    <div class="step-number">1</div>
+                    <h3 class="h5">Create Account</h3>
+                    <p>Sign up for a free account to get started.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center">
+                    <div class="step-number">2</div>
+                    <h3 class="h5">Add Vehicles</h3>
+                    <p>Add your vehicles with their details.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center">
+                    <div class="step-number">3</div>
+                    <h3 class="h5">Record Maintenance</h3>
+                    <p>Log all maintenance and repairs.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center">
+                    <div class="step-number">4</div>
+                    <h3 class="h5">Stay Updated</h3>
+                    <p>Receive reminders for upcoming service.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Vehicle Gallery Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Our Vehicle Gallery</h2>
+        <div class="row g-4">
+            <!-- Luxury Car -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='images/vehicles/luxury.jpg') }}" 
+                         class="card-img-top vehicle-img" alt="Luxury Car">
+                    <div class="card-body">
+                        <h5 class="card-title">Luxury Car</h5>
+                        <p class="card-text">Experience premium comfort and style.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sports Car -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='images/vehicles/sports.jpg') }}" 
+                         class="card-img-top vehicle-img" alt="Sports Car">
+                    <div class="card-body">
+                        <h5 class="card-title">Sports Car</h5>
+                        <p class="card-text">Built for performance and excitement.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hybrid Vehicle -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='images/vehicles/hybrid.jpg') }}" 
+                         class="card-img-top vehicle-img" alt="Hybrid Vehicle">
+                    <div class="card-body">
+                        <h5 class="card-title">Hybrid Vehicle</h5>
+                        <p class="card-text">The perfect blend of efficiency and performance.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compact Car -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='images/vehicles/compact.jpg') }}" 
+                         class="card-img-top vehicle-img" alt="Compact Car">
+                    <div class="card-body">
+                        <h5 class="card-title">Compact Car</h5>
+                        <p class="card-text">Efficient and perfect for city driving.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Electric Vehicle -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='images/vehicles/hybrid.jpg') }}" 
+                         class="card-img-top vehicle-img" alt="Electric Vehicle">
+                    <div class="card-body">
+                        <h5 class="card-title">Electric Vehicle</h5>
+                        <p class="card-text">Zero emissions, pure innovation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Truck -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='images/vehicles/truck.jpg') }}" 
+                         class="card-img-top vehicle-img" alt="Commercial Truck">
+                    <div class="card-body">
+                        <h5 class="card-title">Commercial Truck</h5>
+                        <p class="card-text">Built tough for serious work.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Vehicles Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Featured Vehicles</h2>
+        <div class="row g-4">
+            <!-- Luxury Sedan -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='images/vehicles/luxury-sedan.jpg') }}" 
+                         class="feature-icon" alt="Luxury Sedan">
+                    <div class="card-body text-center">
+                        <h3 class="h5">Luxury Sedan</h3>
+                        <p class="card-text">Experience comfort and elegance in every drive.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SUV -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='images/vehicles/suv.jpg') }}" 
+                         class="feature-icon" alt="SUV">
+                    <div class="card-body text-center">
+                        <h3 class="h5">Premium SUV</h3>
+                        <p class="card-text">Perfect for family adventures and outdoor activities.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sports Car -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='images/vehicles/sports-car.jpg') }}" 
+                         class="feature-icon" alt="Sports Car">
+                    <div class="card-body text-center">
+                        <h3 class="h5">Sports Car</h3>
+                        <p class="card-text">Pure performance and exhilarating driving experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Second Row -->
+        <div class="row g-4 mt-4">
+            <!-- Classic Car -->
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='images/vehicles/pic2.jpg') }}" 
+                         class="feature-icon" alt="Classic Car">
+                    <div class="card-body text-center">
+                        <h3 class="h5">Classic Car</h3>
+                        <p class="card-text">Timeless beauty and vintage charm.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Electric Car -->
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='images/features/maintenance.jpg') }}" 
+                         class="feature-icon" alt="Electric Car">
+                    <div class="card-body text-center">
+                        <h3 class="h5">Electric Car</h3>
+                        <p class="card-text">Sustainable and innovative transportation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %} 
