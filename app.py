@@ -196,6 +196,30 @@ def add_vehicle():
 def logout():
     logout_user()
     return redirect(url_for('index'))
+@app.route('/history')
+@login_required
+def maintenance_history():
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT mr.*, v.make, v.model, v.license_plate, st.name AS service_type_name
+        FROM maintenance_records mr
+        JOIN vehicles v ON mr.vehicle_id = v.id
+        JOIN service_types st ON mr.service_type_id = st.id
+        WHERE v.user_id = %s
+        ORDER BY mr.service_date DESC
+    """, (current_user.id,))
+
+    records = cursor.fetchall()
+    cursor.close()
+    conn.close()
+
+    return render_template(
+        'maintenance/history.html',
+        maintenance_records=records
+    )
+
 
 # ================================
 # APP START
